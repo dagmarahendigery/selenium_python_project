@@ -7,55 +7,25 @@ class RegistrationPage:
 
     URL = "https://diety.nfz.gov.pl"
 
-    LOGIN_BUTTON = (
-        By.XPATH,
-        "//a[contains(.,'Zaloguj')]"
-    )
+    LOGIN_BUTTON = (By.XPATH, "//a[contains(.,'Zaloguj')]")
 
-    REGISTER_BUTTON = (
-        By.XPATH,
-        "//a[contains(@class,'register')]"
-    )
+    REGISTER_BUTTON = (By.XPATH, "//a[contains(@class,'register')]")
 
-    LOGIN_EMAIL = (
-        By.NAME,
-        "username"
-    )
+    LOGIN_EMAIL = (By.NAME, "username")
 
-    LOGIN_PASSWORD = (
-        By.NAME,
-        "password"
-    )
+    LOGIN_PASSWORD = (By.NAME, "password")
 
-    LOGIN_SUBMIT = (
-        By.XPATH,
-        "//button[contains(text(),'Zaloguj')]"
-    )
+    LOGIN_SUBMIT = (By.XPATH, "//button[contains(text(),'Zaloguj')]")
 
-    REGISTER_EMAIL = (
-        By.ID,
-        "jform_email1"
-    )
+    REGISTER_EMAIL = (By.ID, "jform_email1")
 
-    REGISTER_PASSWORD = (
-        By.ID,
-        "jform_password1"
-    )
+    REGISTER_PASSWORD = (By.ID, "jform_password1")
 
-    SHOW_PASSWORD = (
-        By.XPATH,
-        "//span[contains(@class,'input-password-show')]"
-    )
+    SHOW_PASSWORD = (By.XPATH, "//span[contains(@class,'input-password-show')]")
 
-    LOGOUT_BUTTON = (
-        By.XPATH,
-        "//button[contains(text(),'Wyloguj')]"
-    )
+    LOGOUT_BUTTON = (By.XPATH, "//button[contains(text(),'Wyloguj')]")
 
-    COOKIE_BUTTON = (
-        By.ID,
-        "cookiehintsubmit"
-    )
+    COOKIE_BUTTON = (By.ID, "cookiehintsubmit")
 
     def __init__(self, driver):
 
@@ -71,15 +41,9 @@ class RegistrationPage:
 
         try:
 
-            button = self.wait.presence(
-                self.COOKIE_BUTTON,
-                timeout=10
-            )
+            button = self.wait.presence(self.COOKIE_BUTTON, timeout=10)
 
-            self.driver.execute_script(
-                "arguments[0].click();",
-                button
-            )
+            self.driver.execute_script("arguments[0].click();", button)
 
         except:
             pass
@@ -88,42 +52,23 @@ class RegistrationPage:
 
         self.accept_cookies()
 
-        button = self.wait.presence(
-            self.LOGIN_BUTTON,
-            timeout=20
-        )
+        button = self.wait.presence(self.LOGIN_BUTTON, timeout=20)
 
-        self.driver.execute_script(
-            "arguments[0].scrollIntoView(true);",
-            button
-        )
+        self.driver.execute_script("arguments[0].scrollIntoView(true);", button)
 
-        self.driver.execute_script(
-            "arguments[0].click();",
-            button
-        )
+        self.driver.execute_script("arguments[0].click();", button)
 
     def go_register(self):
 
-        button = self.wait.presence(
-            self.REGISTER_BUTTON,
-            timeout=20
-        )
+        button = self.wait.presence(self.REGISTER_BUTTON, timeout=20)
 
-        self.driver.execute_script(
-            "arguments[0].click();",
-            button
-        )
+        self.driver.execute_script("arguments[0].click();", button)
 
-        self.wait.presence(
-            self.REGISTER_EMAIL
-        )
+        self.wait.presence(self.REGISTER_EMAIL)
 
     def enter_login_email(self, email):
 
-        field = self.wait.visible(
-            self.LOGIN_EMAIL
-        )
+        field = self.wait.visible(self.LOGIN_EMAIL)
 
         field.clear()
 
@@ -131,9 +76,7 @@ class RegistrationPage:
 
     def enter_login_password(self, password):
 
-        field = self.wait.visible(
-            self.LOGIN_PASSWORD
-        )
+        field = self.wait.visible(self.LOGIN_PASSWORD)
 
         field.clear()
 
@@ -143,35 +86,22 @@ class RegistrationPage:
 
         try:
 
-            button = self.wait.presence(
-                self.SHOW_PASSWORD
-            )
+            button = self.wait.presence(self.SHOW_PASSWORD)
 
-            self.driver.execute_script(
-                "arguments[0].click();",
-                button
-            )
+            self.driver.execute_script("arguments[0].click();", button)
 
         except:
             pass
 
     def login_submit(self):
 
-        button = self.wait.presence(
-            self.LOGIN_SUBMIT,
-            timeout=20
-        )
+        button = self.wait.presence(self.LOGIN_SUBMIT, timeout=20)
 
-        self.driver.execute_script(
-            "arguments[0].click();",
-            button
-        )
+        self.driver.execute_script("arguments[0].click();", button)
 
     def enter_register_email(self, email):
 
-        field = self.wait.visible(
-            self.REGISTER_EMAIL
-        )
+        field = self.wait.visible(self.REGISTER_EMAIL)
 
         field.clear()
 
@@ -179,9 +109,7 @@ class RegistrationPage:
 
     def enter_register_password(self, password):
 
-        field = self.wait.visible(
-            self.REGISTER_PASSWORD
-        )
+        field = self.wait.visible(self.REGISTER_PASSWORD)
 
         field.clear()
 
@@ -189,25 +117,16 @@ class RegistrationPage:
 
     def logout(self):
 
-        button = self.wait.presence(
-            self.LOGOUT_BUTTON,
-            timeout=20
-        )
+        button = self.wait.presence(self.LOGOUT_BUTTON, timeout=20)
 
-        self.driver.execute_script(
-            "arguments[0].click();",
-            button
-        )
+        self.driver.execute_script("arguments[0].click();", button)
 
     def get_password_validation(self):
 
-        field = self.driver.find_element(
-            *self.REGISTER_PASSWORD
-        )
+        field = self.driver.find_element(*self.REGISTER_PASSWORD)
 
-        return field.get_attribute(
-            "validationMessage"
-        )
+        return field.get_attribute("validationMessage")
+
     def is_logged_in(self):
 
         return "wyloguj" in self.driver.page_source.lower()
