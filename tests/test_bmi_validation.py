@@ -21,13 +21,10 @@ def test_TC_03_registration_validation(driver):
 
     page.go_register()
 
-    page.enter_register_email(
-        fake.email()
-    )
+    page.enter_register_email(fake.email())
 
     page.enter_register_password("")
 
     validation = page.get_password_validation()
 
-    assert validation != "", \
-        ExpectedMessages.VALIDATION_MESSAGE
+    assert validation != "", ExpectedMessages.VALIDATION_MESSAGE

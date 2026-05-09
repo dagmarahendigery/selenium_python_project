@@ -1,8 +1,5 @@
 from faker import Faker
-
 from pages.registration_page import RegistrationPage
-
-
 def test_registration_validation(driver):
 
     fake = Faker("pl_PL")
@@ -15,9 +12,7 @@ def test_registration_validation(driver):
 
     page.go_register()
 
-    page.enter_register_email(
-        fake.email()
-    )
+    page.enter_register_email(fake.email())
 
     page.enter_register_password("")
 

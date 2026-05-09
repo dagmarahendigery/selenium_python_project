@@ -7,7 +7,6 @@ from pages.bmi_page import BMIPage
 
 from test_data.expected_messages import ExpectedMessages
 
-
 DATA_FILE = Path(__file__).parent.parent / "data" / "bmi_data.csv"
 
 
@@ -20,10 +19,7 @@ def load_data():
 
 @pytest.mark.bmi
 @pytest.mark.positive
-@pytest.mark.parametrize(
-    "data",
-    [load_data()[0]]
-)
+@pytest.mark.parametrize("data", [load_data()[0]])
 def test_TC_01_bmi_positive(driver, data):
 
     page = BMIPage(driver)
@@ -46,5 +42,4 @@ def test_TC_01_bmi_positive(driver, data):
 
     result = page.get_bmi_result()
 
-    assert data["expected_bmi"] in result, \
-        ExpectedMessages.BMI_RESULT_FAILED
+    assert data["expected_bmi"] in result, ExpectedMessages.BMI_RESULT_FAILED

@@ -20,14 +20,9 @@ def driver():
 
     options.add_argument("--disable-dev-shm-usage")
 
-    service = Service(
-        "/usr/bin/chromedriver"
-    )
+    service = Service("/usr/bin/chromedriver")
 
-    driver = webdriver.Chrome(
-        service=service,
-        options=options
-    )
+    driver = webdriver.Chrome(service=service, options=options)
 
     driver.implicitly_wait(5)
 
@@ -47,6 +42,4 @@ def pytest_runtest_makereport(item):
 
         driver = item.funcargs["driver"]
 
-        driver.save_screenshot(
-            f"reports/{item.name}.png"
-        )
+        driver.save_screenshot(f"reports/{item.name}.png")

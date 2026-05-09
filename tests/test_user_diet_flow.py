@@ -17,24 +17,17 @@ def test_TC_05_logged_user_diet_flow(driver):
 
     registration.go_login()
 
-    registration.enter_login_email(
-        LoginData.EMAIL
-    )
+    registration.enter_login_email(LoginData.EMAIL)
 
-    registration.enter_login_password(
-        LoginData.PASSWORD
-    )
+    registration.enter_login_password(LoginData.PASSWORD)
 
     registration.click_show_password()
 
     registration.login_submit()
 
-    assert registration.is_logged_in(), \
-        ExpectedMessages.LOGIN_FAILED
+    assert registration.is_logged_in(), ExpectedMessages.LOGIN_FAILED
 
-    driver.get(
-        "https://diety.nfz.gov.pl/plany-zywieniowe"
-    )
+    driver.get("https://diety.nfz.gov.pl/plany-zywieniowe")
 
     diet = DietPlansPage(driver)
 
@@ -50,5 +43,4 @@ def test_TC_05_logged_user_diet_flow(driver):
 
     diet.click_recipes()
 
-    assert diet.is_day_visible(), \
-        ExpectedMessages.DIET_DAY_FAILED
+    assert diet.is_day_visible(), ExpectedMessages.DIET_DAY_FAILED
